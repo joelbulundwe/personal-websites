@@ -34,4 +34,4 @@ The resume PDF, the analytics code, the chatbot's real API address and my server
 
 ## Credits
 
-Font: Figtree, used under the SIL Open Font License. See `FONT-LICENSE.txt`.
+Font: Figtree, used under the SIL Open Font License. See `third-party/figtree/OFL.txt`. That license covers the font only.
