@@ -1,0 +1,6 @@
+.env
+*.pem
+*.key
+*.pdf
+*.bak
+.DS_Store

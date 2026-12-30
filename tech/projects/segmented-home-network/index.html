@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I built my segmented home network | Joel Bulundwe</title>
+<meta name="description" content="A home network split into main, IoT and lab VLANs, with a firewall between the lab and everything else.">
+<link rel="canonical" href="https://joelbulundwe.tech/projects/segmented-home-network/">
+<meta name="theme-color" content="#0f3d2b">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="stylesheet" href="/theme.css?v=da27ecea">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joelbulundwe.tech/projects/segmented-home-network/">
+<meta property="og:title" content="How I built my segmented home network | Joel Bulundwe">
+<meta property="og:description" content="A home network split into main, IoT and lab VLANs, with a firewall between the lab and everything else.">
+<meta property="og:image" content="https://joelbulundwe.com/jbm-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+  <header class="side compact">
+    <a class="brand" href="/" aria-label="JBM, home">JBM<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/cybersecurity/">Cybersecurity</a>
+      <a href="/networking/" aria-current="page">Networking</a>
+      <a href="/cloud/">Cloud &amp; Infrastructure</a>
+      <a href="/ai/" class="keep">AI projects</a>
+      <a href="/ai/jacobAI/">Jacob AI</a>
+      <a href="https://labs.joelbulundwe.tech/">Labs</a>
+    </nav>
+    <div class="social">
+      <a href="https://joelbulundwe.com/resume/">Resume</a> <a href="mailto:joel@joelbulundwe.com">Email</a> <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> <a href="https://github.com/joelbulundwe">GitHub</a>
+    </div>
+  </header>
+  <main id="content">
+    <div class="inner">
+      <article class="article">
+    <h1 class="page-title">How I built my segmented home network</h1>
+    <p class="intro">I wanted a place to practice security without putting the devices my home relies on at risk. My home router could not provide the VLAN separation I needed, so I built it with a managed switch and a dedicated firewall.</p>
+
+    <h2>How it's set up</h2>
+    <ul class="flow">
+      <li><strong>Home router</strong><span>Internet gateway and Wi-Fi for the house.</span></li>
+      <li><strong>Managed switch</strong><span>A Cisco switch that keeps the VLANs apart, with one trunk port to the firewall.</span></li>
+      <li><strong>Firewall</strong><span>A FortiGate that decides what may pass between the lab and other networks.</span></li>
+      <li><strong>Three VLANs</strong><span>Main for daily devices, IoT for smart devices, and Lab for security practice.</span></li>
+    </ul>
+
+    <h2>The rules I designed around</h2>
+    <ul>
+      <li>Permit only the traffic a segment needs. Everything else is denied.</li>
+      <li>Let the lab reach the internet without giving it a path into the home network.</li>
+      <li>Keep switch and firewall management away from untrusted networks.</li>
+    </ul>
+
+    <h2>Proving the isolation works</h2>
+    <p>From a device in the lab, I could ping the internet while the home subnet and home DNS were blocked. That was the behavior I wanted.</p>
+    <p>One failed ping is not proof, though. It might only mean ping is filtered. A fuller check tests real services, from each segment, for both allowed and denied traffic.</p>
+
+    <h2>How I approach changes</h2>
+    <ul>
+      <li>Save the current configuration and write down how to undo the change.</li>
+      <li>Change one thing at a time, then test allowed and denied traffic.</li>
+      <li>Remember that firewall policies are read in order, so a broad rule placed early can hide a precise one below it.</li>
+    </ul>
+
+    <h2>A useful trap to know</h2>
+    <p>If a lab device can reach the internet but not a home device, that can look like a fault. Here it is the design working. The wrong fix is loosening the firewall just to make a ping succeed.</p>
+    <a class="btn" href="/networking/">See more networking work &rarr;</a>
+      </article>
+      <footer class="foot"><span>&copy; 2026 Joel Bulundwe</span><span class="m"><a href="https://joelbulundwe.com/resume/">Resume</a> &nbsp; <a href="mailto:joel@joelbulundwe.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> &nbsp; <a href="https://github.com/joelbulundwe">GitHub</a></span><span>Laugh Tale</span></footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>

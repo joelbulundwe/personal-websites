@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I built my web security lab | Joel Bulundwe</title>
+<meta name="description" content="A deliberately vulnerable web app, isolated in Docker, for practicing web security safely.">
+<link rel="canonical" href="https://joelbulundwe.tech/projects/web-security-lab/">
+<meta name="theme-color" content="#0f3d2b">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="stylesheet" href="/theme.css?v=da27ecea">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joelbulundwe.tech/projects/web-security-lab/">
+<meta property="og:title" content="How I built my web security lab | Joel Bulundwe">
+<meta property="og:description" content="A deliberately vulnerable web app, isolated in Docker, for practicing web security safely.">
+<meta property="og:image" content="https://joelbulundwe.com/jbm-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+  <header class="side compact">
+    <a class="brand" href="/" aria-label="JBM, home">JBM<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/cybersecurity/" aria-current="page">Cybersecurity</a>
+      <a href="/networking/">Networking</a>
+      <a href="/cloud/">Cloud &amp; Infrastructure</a>
+      <a href="/ai/" class="keep">AI projects</a>
+      <a href="/ai/jacobAI/">Jacob AI</a>
+      <a href="https://labs.joelbulundwe.tech/">Labs</a>
+    </nav>
+    <div class="social">
+      <a href="https://joelbulundwe.com/resume/">Resume</a> <a href="mailto:joel@joelbulundwe.com">Email</a> <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> <a href="https://github.com/joelbulundwe">GitHub</a>
+    </div>
+  </header>
+  <main id="content">
+    <div class="inner">
+      <article class="article">
+    <h1 class="page-title">How I built my web security lab</h1>
+    <p class="intro">To practice finding web vulnerabilities, you need something vulnerable that you are allowed to attack. You also need to be sure nobody else can use it against you.</p>
+
+    <h2>How it's set up</h2>
+    <ul class="flow">
+      <li><strong>Target</strong><span>OWASP Juice Shop, an application made insecure on purpose for training.</span></li>
+      <li><strong>Docker</strong><span>Runs the target in a container that is easy to reset.</span></li>
+      <li><strong>Private network</strong><span>An isolated Docker network for the lab containers.</span></li>
+    </ul>
+
+    <h2>Isolation comes first</h2>
+    <p>A vulnerable app is still vulnerable to strangers. The lab containers run on a private Docker network so the target is not simply left open to the internet.</p>
+
+    <h2>What I practice</h2>
+    <ul>
+      <li>Reconnaissance: learning what an application exposes.</li>
+      <li>Testing for common web vulnerabilities.</li>
+      <li>Reading requests and responses closely.</li>
+      <li>Thinking about the defensive fix for each issue.</li>
+    </ul>
+
+    <h2>Why containers suit this</h2>
+    <p>Security practice breaks things. With a container, I can throw away a damaged target and start again from a known state, which also makes results repeatable.</p>
+
+    <h2>Ground rule</h2>
+    <p>I test only systems I own or have permission to test.</p>
+    <a class="btn" href="/cybersecurity/">See more security work &rarr;</a>
+      </article>
+      <footer class="foot"><span>&copy; 2026 Joel Bulundwe</span><span class="m"><a href="https://joelbulundwe.com/resume/">Resume</a> &nbsp; <a href="mailto:joel@joelbulundwe.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> &nbsp; <a href="https://github.com/joelbulundwe">GitHub</a></span><span>Laugh Tale</span></footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>

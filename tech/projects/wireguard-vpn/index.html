@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I am building my WireGuard cyber range | Joel Bulundwe</title>
+<meta name="description" content="A private WireGuard network that reaches lab systems without exposing them to the internet.">
+<link rel="canonical" href="https://joelbulundwe.tech/projects/wireguard-vpn/">
+<meta name="theme-color" content="#0f3d2b">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="stylesheet" href="/theme.css?v=da27ecea">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joelbulundwe.tech/projects/wireguard-vpn/">
+<meta property="og:title" content="How I am building my WireGuard cyber range | Joel Bulundwe">
+<meta property="og:description" content="A private WireGuard network that reaches lab systems without exposing them to the internet.">
+<meta property="og:image" content="https://joelbulundwe.com/jbm-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+  <header class="side compact">
+    <a class="brand" href="/" aria-label="JBM, home">JBM<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/cybersecurity/">Cybersecurity</a>
+      <a href="/networking/" aria-current="page">Networking</a>
+      <a href="/cloud/">Cloud &amp; Infrastructure</a>
+      <a href="/ai/" class="keep">AI projects</a>
+      <a href="/ai/jacobAI/">Jacob AI</a>
+      <a href="https://labs.joelbulundwe.tech/">Labs</a>
+    </nav>
+    <div class="social">
+      <a href="https://joelbulundwe.com/resume/">Resume</a> <a href="mailto:joel@joelbulundwe.com">Email</a> <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> <a href="https://github.com/joelbulundwe">GitHub</a>
+    </div>
+  </header>
+  <main id="content">
+    <div class="inner">
+      <article class="article">
+    <h1 class="page-title">How I am building my WireGuard cyber range</h1>
+    <p class="intro">This project is still in progress. The goal is to reach my lab from my own machines without opening vulnerable services to the public internet.</p>
+
+    <h2>How it's set up</h2>
+    <ul class="flow">
+      <li><strong>WireGuard server</strong><span>Runs in a Docker container.</span></li>
+      <li><strong>Peers</strong><span>My own machines, each with a separate key pair.</span></li>
+      <li><strong>Lab network</strong><span>The destination I want to reach through the tunnel.</span></li>
+    </ul>
+
+    <h2>The setting that matters most</h2>
+    <p><strong>AllowedIPs</strong> does two jobs. It decides which traffic goes into the tunnel, and which addresses are accepted from a peer. A wrong value can send traffic to the wrong place or nowhere at all.</p>
+
+    <h2>A handshake is only the start</h2>
+    <p>A successful handshake shows that two peers can talk. It does not mean I can reach the lab behind them. For that, I check:</p>
+    <ul>
+      <li>The client sends lab traffic into the tunnel.</li>
+      <li>The server knows a route to the lab.</li>
+      <li>IP forwarding is on and the firewall permits it.</li>
+      <li>The lab knows how to send replies back.</li>
+    </ul>
+
+    <h2>Keeping it safe</h2>
+    <ul>
+      <li>One key pair per device, so a lost device can be removed alone.</li>
+      <li>Each peer can reach only the networks it needs.</li>
+      <li>Private keys never go into documentation or a repository.</li>
+    </ul>
+    <a class="btn" href="/networking/">See more networking work &rarr;</a>
+      </article>
+      <footer class="foot"><span>&copy; 2026 Joel Bulundwe</span><span class="m"><a href="https://joelbulundwe.com/resume/">Resume</a> &nbsp; <a href="mailto:joel@joelbulundwe.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> &nbsp; <a href="https://github.com/joelbulundwe">GitHub</a></span><span>Laugh Tale</span></footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I run my container home lab | Joel Bulundwe</title>
+<meta name="description" content="Self-hosted services in Docker, plus Pi-hole DNS filtering on its own device.">
+<link rel="canonical" href="https://joelbulundwe.tech/projects/containerized-home-lab/">
+<meta name="theme-color" content="#0f3d2b">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="stylesheet" href="/theme.css?v=da27ecea">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joelbulundwe.tech/projects/containerized-home-lab/">
+<meta property="og:title" content="How I run my container home lab | Joel Bulundwe">
+<meta property="og:description" content="Self-hosted services in Docker, plus Pi-hole DNS filtering on its own device.">
+<meta property="og:image" content="https://joelbulundwe.com/jbm-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+  <header class="side compact">
+    <a class="brand" href="/" aria-label="JBM, home">JBM<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/cybersecurity/">Cybersecurity</a>
+      <a href="/networking/">Networking</a>
+      <a href="/cloud/" aria-current="page">Cloud &amp; Infrastructure</a>
+      <a href="/ai/" class="keep">AI projects</a>
+      <a href="/ai/jacobAI/">Jacob AI</a>
+      <a href="https://labs.joelbulundwe.tech/">Labs</a>
+    </nav>
+    <div class="social">
+      <a href="https://joelbulundwe.com/resume/">Resume</a> <a href="mailto:joel@joelbulundwe.com">Email</a> <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> <a href="https://github.com/joelbulundwe">GitHub</a>
+    </div>
+  </header>
+  <main id="content">
+    <div class="inner">
+      <article class="article">
+    <h1 class="page-title">How I run my container home lab</h1>
+    <p class="intro">I run small services at home to practice the work behind them: deployment, DNS, monitoring and figuring out why something stopped.</p>
+
+    <h2>How it's set up</h2>
+    <ul class="flow">
+      <li><strong>Home server</strong><span>Hosts the Docker containers for lab services.</span></li>
+      <li><strong>DNS device</strong><span>A small, wired computer that only runs Pi-hole.</span></li>
+      <li><strong>Pi-hole</strong><span>Answers DNS queries and filters unwanted domains.</span></li>
+      <li><strong>Monitoring</strong><span>Container management, uptime checks and metrics.</span></li>
+    </ul>
+
+    <h2>Why DNS has its own device</h2>
+    <p>Pi-hole first ran on the home server with other services. DNS is different from the rest: when it stops, everything looks broken. Moving it to its own device means I can restart or rebuild the lab without affecting name resolution.</p>
+
+    <h2>How a lookup works here</h2>
+    <ul>
+      <li>The device checks its own cache.</li>
+      <li>It asks its configured DNS server.</li>
+      <li>Pi-hole applies its block lists and local records.</li>
+      <li>If the name is allowed and not cached, Pi-hole asks an upstream resolver.</li>
+    </ul>
+
+    <h2>Testing it properly</h2>
+    <p>A successful query on the Pi-hole device only proves that Pi-hole can answer. It does not prove that other devices use it. A router can answer instead, and a browser with encrypted DNS can skip it completely. So I also check from the client and look for the query in the Pi-hole log.</p>
+
+    <h2>Privacy</h2>
+    <p>DNS logs show which sites each device visits. I treat the dashboard and its backups as sensitive.</p>
+    <a class="btn" href="/cloud/">See more infrastructure work &rarr;</a>
+      </article>
+      <footer class="foot"><span>&copy; 2026 Joel Bulundwe</span><span class="m"><a href="https://joelbulundwe.com/resume/">Resume</a> &nbsp; <a href="mailto:joel@joelbulundwe.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> &nbsp; <a href="https://github.com/joelbulundwe">GitHub</a></span><span>Laugh Tale</span></footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>

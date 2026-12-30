@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Built Jacob AI | Joel Bulundwe</title>
+<meta name="description" content="How Jacob AI works, the bug that hid every document, and what I changed before making it public.">
+<link rel="canonical" href="https://joelbulundwe.tech/ai/how-i-built-jacob/">
+<meta name="theme-color" content="#0f3d2b">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="stylesheet" href="/theme.css?v=da27ecea">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://joelbulundwe.tech/ai/how-i-built-jacob/">
+<meta property="og:title" content="How I Built Jacob AI | Joel Bulundwe">
+<meta property="og:description" content="How Jacob AI works, the bug that hid every document, and what I changed before making it public.">
+<meta property="og:image" content="https://joelbulundwe.com/jbm-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+  <header class="side compact">
+    <a class="brand" href="/" aria-label="JBM, home">JBM<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/cybersecurity/">Cybersecurity</a>
+      <a href="/networking/">Networking</a>
+      <a href="/cloud/">Cloud &amp; Infrastructure</a>
+      <a href="/ai/" class="keep" aria-current="page">AI projects</a>
+      <a href="/ai/jacobAI/">Jacob AI</a>
+      <a href="https://labs.joelbulundwe.tech/">Labs</a>
+    </nav>
+    <div class="social">
+      <a href="https://joelbulundwe.com/resume/">Resume</a> <a href="mailto:joel@joelbulundwe.com">Email</a> <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> <a href="https://github.com/joelbulundwe">GitHub</a>
+    </div>
+  </header>
+  <main id="content">
+    <div class="inner">
+      <article class="article">
+    <h1 class="page-title">How I built Jacob AI</h1>
+    <p class="intro">Jacob is an IT chatbot. He answers general IT questions, and when someone asks about my homelab he answers from runbooks I keep for it.</p>
+
+    <h2>How a question gets answered</h2>
+    <ol class="flow">
+      <li><strong>Chat page</strong><span>Plain HTML and JavaScript, served by Nginx on my own VPS.</span></li>
+      <li><strong>Azure Functions</strong><span>A Python API checks the message and applies the limits.</span></li>
+      <li><strong>Azure AI Search</strong><span>Finds the runbooks that best match the question.</span></li>
+      <li><strong>Gemini</strong><span>Writes the reply using those runbooks and the recent conversation.</span></li>
+    </ol>
+    <p>This pattern is called retrieval-augmented generation. The model doesn't need to be trained on my notes. It gets the relevant ones with each question, and the reply lists which files it used.</p>
+
+    <h2>The bug that hid every document</h2>
+    <p>At first, every question got the same answer: the runbooks do not cover the topic. The API returned success, the model was replying, and the index held nine documents.</p>
+    <p>The debug output gave it away. Even a wildcard search, which should match everything, returned <strong>zero documents</strong>. The same search in the Azure portal returned all nine.</p>
+    <p>The difference was identity. The index had document-level permissions turned on, so results were filtered by who was asking. In the portal, that was me. The API used a key with no user behind it, so Azure hid everything and reported no error.</p>
+    <p>I turned the filter off for this index, because the bot is public anyway. That made the next step essential.</p>
+
+    <h2>Making it safe to publish</h2>
+    <p>Anything in the runbooks could now reach a stranger, so they had to be clean.</p>
+    <ul>
+      <li>Internal addresses, hostnames, file paths and software versions were replaced with placeholders.</li>
+      <li>The API also removes private IP addresses before the model sees any text.</li>
+      <li>Detailed errors go to private logs instead of the visitor.</li>
+      <li>Only this site is on the API's cross-origin allow list, and each visitor has a message limit.</li>
+    </ul>
+    <p>Telling the model to keep hostnames private was not enough. In testing it still gave one out when asked directly. Removing the data was what worked.</p>
+
+    <h2>What I took from it</h2>
+    <ul>
+      <li>An empty result can be a permissions problem, not a search problem.</li>
+      <li>Compare the same request under two identities when access is in doubt.</li>
+      <li>A prompt is not a security control. If a model must not reveal something, don't give it to the model.</li>
+    </ul>
+    <a class="btn" href="/ai/jacobAI/">Chat with Jacob &rarr;</a>
+      </article>
+      <footer class="foot"><span>&copy; 2026 Joel Bulundwe</span><span class="m"><a href="https://joelbulundwe.com/resume/">Resume</a> &nbsp; <a href="mailto:joel@joelbulundwe.com">Email</a> &nbsp; <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> &nbsp; <a href="https://github.com/joelbulundwe">GitHub</a></span><span>Laugh Tale</span></footer>
+    </div>
+  </main>
+</div>
+</body>
+</html>

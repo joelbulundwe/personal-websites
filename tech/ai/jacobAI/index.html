@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jacob AI | JBM</title>
+<meta name="description" content="Chat with Jacob about networking, security, Linux, cloud and my homelab.">
+<link rel="canonical" href="https://joelbulundwe.tech/ai/jacobAI/">
+<meta name="theme-color" content="#0f3d2b">
+<link rel="icon" type="image/png" href="/favicon.png?v=2">
+<link rel="stylesheet" href="/theme.css?v=da27ecea">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joelbulundwe.tech/ai/jacobAI/">
+<meta property="og:title" content="Jacob AI | JBM">
+<meta property="og:description" content="Chat with Jacob about networking, security, Linux, cloud and my homelab.">
+<meta property="og:image" content="https://joelbulundwe.com/jbm-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  .chat main { height:100vh; height:100dvh; padding:0 clamp(18px,4vw,56px); display:flex; flex-direction:column; }
+  .chat .inner { width:100%; max-width:780px; flex:1; min-height:0; display:flex; flex-direction:column; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:26px 0 14px; }
+  h1 { font-size:32px; }
+  button { font:inherit; cursor:pointer; }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .quiet { background:#fff; color:var(--link); font-weight:500; border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-size:16px; line-height:1.4; text-align:left; }
+  .quiet:hover:not(:disabled) { border-color:var(--link); }
+  #new { white-space:nowrap; }
+  #log { flex:1; min-height:0; overflow-y:auto; display:flex; flex-direction:column; gap:14px; padding:8px 4px 16px 0; }
+  .msg { max-width:88%; padding:13px 18px; border-radius:16px; overflow-wrap:anywhere; font-size:17px; }
+  .user { align-self:flex-end; background:var(--green); color:#fff; border-bottom-right-radius:4px; white-space:pre-wrap; }
+  .bot { align-self:flex-start; background:#fff; border-bottom-left-radius:4px; }
+  .bot > :last-child { margin-bottom:0; }
+  .bot p { margin:0 0 10px; }
+  .bot ul, .bot ol { margin:0 0 10px; padding-left:24px; }
+  .bot li { margin-bottom:4px; }
+  .bot code { font-family:ui-monospace,Consolas,monospace; font-size:.9em; background:var(--page); border-radius:4px; padding:1px 5px; }
+  .bot pre { margin:0 0 10px; padding:12px; overflow-x:auto; background:var(--page); border-radius:8px; }
+  .bot pre code { padding:0; background:none; }
+  .bot .sources { border-top:1px solid #dde6db; margin-top:12px; padding-top:10px; color:var(--muted); font-size:15px; }
+  .status { color:var(--muted); }
+  .error { color:#a3201b; }
+  .examples { display:flex; flex-wrap:wrap; gap:8px; padding-bottom:12px; }
+  form { display:flex; gap:10px; align-items:flex-end; }
+  textarea { flex:1; min-width:0; height:56px; max-height:140px; resize:none; padding:13px 16px; font:inherit; font-size:17px; color:var(--ink); background:#fff; border:1px solid #71877a; border-radius:12px; }
+  textarea::placeholder { color:#5d7065; opacity:1; }
+  #send { height:56px; background:var(--green); color:#fff; font-weight:700; border:0; border-radius:12px; padding:0 24px; }
+  #send:hover:not(:disabled) { background:#0a2c1f; }
+  .note { color:var(--muted); font-size:14px; margin:8px 0 16px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  [hidden] { display:none !important; }
+  @media (max-width:860px) {
+    .chat .layout { height:100vh; height:100dvh; min-height:0; grid-template-rows:auto minmax(0,1fr); }
+    .chat main { height:auto; min-height:0; }
+    .chat .side.compact { flex-direction:row; justify-content:space-between; align-items:center; padding:12px 18px; }
+    .chat .side.compact nav a:not(.keep) { display:none; }
+    .top { padding:14px 0 8px; }
+    h1 { font-size:25px; }
+  }
+</style>
+</head>
+<body class="chat">
+<a class="skip" href="#content">Skip to content</a>
+<div class="layout">
+  <header class="side compact">
+    <a class="brand" href="/" aria-label="JBM, home">JBM<span>.</span></a>
+    <nav aria-label="Main">
+      <a href="/">Home</a>
+      <a href="/cybersecurity/">Cybersecurity</a>
+      <a href="/networking/">Networking</a>
+      <a href="/cloud/">Cloud &amp; Infrastructure</a>
+      <a href="/ai/" class="keep">AI projects</a>
+      <a href="/ai/jacobAI/" aria-current="page">Jacob AI</a>
+      <a href="https://labs.joelbulundwe.tech/">Labs</a>
+    </nav>
+    <div class="social">
+      <a href="https://joelbulundwe.com/resume/">Resume</a> <a href="mailto:joel@joelbulundwe.com">Email</a> <a href="https://www.linkedin.com/in/joel-bulundwe-423a82324">LinkedIn</a> <a href="https://github.com/joelbulundwe">GitHub</a>
+    </div>
+  </header>
+  <main id="content">
+    <div class="inner">
+    <div class="top"><h1>Jacob AI</h1><button class="quiet" id="new" type="button">New chat</button></div>
+    <div id="log" role="log" aria-live="polite" aria-label="Conversation" tabindex="0"></div>
+    <div class="examples" id="examples" aria-label="Example questions">
+      <button class="quiet" type="button">What is a VLAN?</button>
+      <button class="quiet" type="button">How is Joel's homelab segmented?</button>
+      <button class="quiet" type="button">How do I harden a Linux server?</button>
+    </div>
+    <form id="form">
+      <label class="sr" for="q">Message</label>
+      <textarea id="q" maxlength="500" rows="1" placeholder="Ask an IT question"></textarea>
+      <button id="send" type="submit">Send</button>
+    </form>
+    <p class="note">AI can make mistakes. Please don't share passwords or personal information.</p>
+  
+    </div>
+  </main>
+</div>
+<script>
+const API = 'https://YOUR-FUNCTION-APP.azurewebsites.net/api/ask';
+const GREETING = "Hi! I'm Jacob. Ask me about networking, security, Linux or cloud, or about how Joel's homelab is set up.";
+const $ = id => document.getElementById(id);
+const log = $('log'), q = $('q'), send = $('send');
+let history = [], busy = false, chatId = 0;
+
+function el(tag, text, cls) {
+  const n = document.createElement(tag);
+  if (text) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+}
+// Text nodes only: model output is never inserted as HTML.
+function inline(node, text) {
+  text.split(/(\*\*[^*]+\*\*|`[^`]+`)/).forEach(part => {
+    if (/^\*\*[^*]+\*\*$/.test(part)) node.append(el('strong', part.slice(2, -2)));
+    else if (/^`[^`]+`$/.test(part)) node.append(el('code', part.slice(1, -1)));
+    else node.append(part);
+  });
+  return node;
+}
+function renderAnswer(box, text) {
+  let list = null, code = null;
+  text.split('\n').forEach(line => {
+    if (/^\s*```/.test(line)) {
+      if (code) { code = null; }
+      else { code = el('code'); const pre = el('pre'); pre.append(code); box.append(pre); list = null; }
+      return;
+    }
+    if (code) { code.append(line + '\n'); return; }
+    const t = line.trim();
+    if (!t) return;
+    const item = t.match(/^(?:[*-]|(\d+)[.)])\s+(.*)$/);
+    if (item) {
+      const tag = item[1] ? 'OL' : 'UL';
+      if (!list || list.tagName !== tag) {
+        list = el(tag);
+        if (item[1]) list.start = Number(item[1]);
+        box.append(list);
+      }
+      list.append(inline(el('li'), item[2]));
+    } else {
+      list = null;
+      box.append(inline(el('p'), t.replace(/^#+\s*/, '')));
+    }
+  });
+}
+function add(node) { log.append(node); log.scrollTop = log.scrollHeight; return node; }
+function setBusy(on) {
+  busy = on;
+  send.disabled = on;
+  document.querySelectorAll('#examples button').forEach(b => { b.disabled = on; });
+}
+function reset() {
+  chatId++;
+  history = [];
+  setBusy(false);
+  log.replaceChildren(el('div', GREETING, 'msg bot'));
+  $('examples').hidden = false;
+}
+
+async function ask(text) {
+  const question = text.trim();
+  if (!question || busy) return;
+  const id = chatId;
+  setBusy(true);
+  $('examples').hidden = true;
+  q.value = '';
+  add(el('div', question, 'msg user'));
+  const box = add(el('div', 'Thinking…', 'msg bot status'));
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 60000);
+  try {
+    const res = await fetch(API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ question, history: history.slice(-8) }),
+      signal: ctrl.signal
+    });
+    const data = await res.json().catch(() => ({}));
+    if (id !== chatId) return;
+    if (!res.ok) throw new Error((res.status === 400 || res.status === 429) && data.error ? data.error : 'Something went wrong on my side. Please try again.');
+    const answer = String(data.answer || '').replace(/[ \t]*\[[^\[\]\n]*\.md[^\[\]\n]*\](?!\()/g, '').trim();
+    if (!answer) throw new Error('I got an empty reply. Please try again.');
+    box.className = 'msg bot';
+    box.replaceChildren();
+    renderAnswer(box, answer);
+    if (Array.isArray(data.sources) && data.sources.length)
+      box.append(el('div', 'Sources: ' + data.sources.join(', '), 'sources'));
+    history.push({ role: 'user', content: question }, { role: 'assistant', content: answer });
+    log.scrollTop += box.getBoundingClientRect().top - log.getBoundingClientRect().top - 90;
+  } catch (e) {
+    if (id !== chatId) return;
+    box.className = 'msg bot error';
+    box.textContent = e.name === 'AbortError' ? 'That took too long. Please try again.'
+      : e instanceof TypeError ? "I can't be reached right now. Please try again later."
+      : e.message;
+    if (!q.value) q.value = question;
+  } finally {
+    clearTimeout(timer);
+    if (id === chatId) { setBusy(false); q.focus(); }
+  }
+}
+$('form').addEventListener('submit', e => { e.preventDefault(); ask(q.value); });
+q.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(q.value); }
+});
+$('examples').addEventListener('click', e => { if (e.target.tagName === 'BUTTON') ask(e.target.textContent); });
+$('new').addEventListener('click', () => { reset(); q.focus(); });
+reset();
+</script>
+</body>
+</html>
